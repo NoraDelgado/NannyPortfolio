@@ -1,0 +1,21 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import { certifications } from '../../data/site';
+---
+
+<section id="certifications" class="section-padding bg-primary-50">
+  <div class="container-custom">
+    <SectionHeading 
+      title="Certifications & Qualifications"
+    />
+    
+    <div class="flex flex-wrap justify-center gap-4 md:gap-6">
+      {certifications.map((cert) => (
+        <div class="bg-white rounded-full px-6 py-3 shadow-md flex items-center gap-3 hover:shadow-lg transition-shadow">
+          <span class="text-2xl" aria-hidden="true">{cert.icon}</span>
+          <span class="font-medium text-charcoal">{cert.title}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

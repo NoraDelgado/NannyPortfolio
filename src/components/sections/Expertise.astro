@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { services } from '../../data/site';
+import expertiseImage from '../../assets/images/pic2.jpg';
+---
+
+<section id="expertise" class="section-padding bg-primary-50">
+  <div class="container-custom">
+    <SectionHeading 
+      title="Experience & Expertise"
+      subtitle="Professional caregiver with a data-driven approach to child development"
+    />
+    
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Image -->
+      <div class="order-2 lg:order-1">
+        <Image 
+          src={expertiseImage}
+          alt="Children engaged in educational play activities like puzzles and building blocks"
+          class="rounded-2xl shadow-xl object-cover w-full aspect-[4/3]"
+          widths={[400, 800]}
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          loading="lazy"
+        />
+      </div>
+      
+      <!-- Content -->
+      <div class="order-1 lg:order-2">
+        <div class="mb-8 space-y-4">
+          <p class="text-gray-700 leading-relaxed text-lg">
+            I cared for a wonderful boy from <strong class="text-charcoal">6 months through age 3</strong>, building a nurturing 
+            routine filled with reading, puzzles, LEGO building, and daily park adventures. I understand 
+            the developmental milestones and individual needs of each age and stage.
+          </p>
+          <p class="text-gray-700 leading-relaxed text-lg">
+            As a graduate in <strong class="text-charcoal">Data Science and Analytics</strong>, I bring an analytical approach 
+            to childcare — tracking sleep windows, nutritional intake, and developmental leaps to optimize 
+            your child's schedule. I maintain detailed logs of feeding schedules, daily activities, and 
+            rest periods.
+          </p>
+        </div>
+        
+        <!-- Activities Grid -->
+        <div class="grid grid-cols-2 gap-4">
+          {services.map((service) => (
+            <div class="bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-shadow">
+              <div class="text-3xl mb-2" aria-hidden="true">{service.icon}</div>
+              <h3 class="font-semibold text-charcoal mb-1">{service.title}</h3>
+              <p class="text-sm text-gray-600">{service.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

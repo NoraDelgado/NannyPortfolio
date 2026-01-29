@@ -1,0 +1,37 @@
+---
+import Button from '../ui/Button.astro';
+import { contactInfo } from '../../data/site';
+---
+
+<section id="contact" class="section-padding bg-gradient-to-b from-accent-50 to-accent-100">
+  <div class="container-custom text-center">
+    <h2 class="text-3xl md:text-4xl text-charcoal mb-4">Ready to Meet?</h2>
+    <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+      I'd love to learn about your family and discuss how I can support your childcare needs.
+    </p>
+    
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+      <Button href={`tel:${contactInfo.phone}`} size="lg">
+        <span aria-hidden="true">📱</span>
+        <span class="ml-2">Call {contactInfo.phoneFormatted}</span>
+      </Button>
+    </div>
+    
+    <div class="text-gray-600">
+      <p class="font-semibold text-charcoal text-xl mb-2">{contactInfo.name}</p>
+      <p class="flex items-center justify-center gap-2">
+        <span aria-hidden="true">📍</span>
+        {contactInfo.location}
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-charcoal text-white py-8">
+  <div class="container-custom text-center">
+    <p class="text-gray-400">
+      © {new Date().getFullYear()} {contactInfo.name}. All rights reserved.
+    </p>
+  </div>
+</footer>

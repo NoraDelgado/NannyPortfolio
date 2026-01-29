@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import Button from '../ui/Button.astro';
+import { contactInfo } from '../../data/site';
+import heroImage from '../../assets/images/pic1.jpg';
+---
+
+<section id="hero" class="relative bg-gradient-to-b from-cream to-primary-50 section-padding overflow-hidden">
+  <div class="container-custom">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Content -->
+      <div class="order-2 lg:order-1">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl text-charcoal mb-6 text-balance leading-tight">
+          Professional Nanny & Early Childhood Development
+        </h1>
+        <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+          Providing a structured, safe, and socialized environment for your child. 
+          Nurturing care that feels like family.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 mb-8">
+          <Button href={`tel:${contactInfo.phone}`} size="lg">
+            Let's Connect
+          </Button>
+          <Button href="#about" variant="secondary" size="lg">
+            Learn More
+          </Button>
+        </div>
+        
+        <div class="flex flex-wrap gap-6 text-gray-600">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl" aria-hidden="true">📍</span>
+            <span>{contactInfo.location}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-2xl" aria-hidden="true">📱</span>
+            <a href={`tel:${contactInfo.phone}`} class="hover:text-accent-600 transition-colors">
+              {contactInfo.phoneFormatted}
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Image -->
+      <div class="order-1 lg:order-2">
+        <div class="relative">
+          <div class="absolute inset-0 bg-primary-200 rounded-3xl transform rotate-3"></div>
+          <Image 
+            src={heroImage}
+            alt="Nora Delgado engaging with children through play-based learning activities"
+            class="relative rounded-3xl shadow-2xl object-cover w-full aspect-[4/5]"
+            widths={[400, 800, 1200]}
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

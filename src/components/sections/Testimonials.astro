@@ -1,0 +1,41 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import { testimonials } from '../../data/testimonials';
+---
+
+<section id="testimonials" class="section-padding bg-white">
+  <div class="container-custom">
+    <SectionHeading 
+      title="What Families Say"
+      subtitle="Trusted by families in Southwest Florida"
+    />
+    
+    <div class="grid md:grid-cols-3 gap-8">
+      {testimonials.map((testimonial) => (
+        <article class="bg-cream rounded-2xl p-6 md:p-8 shadow-lg border-l-4 border-accent-400 relative">
+          <!-- Quote mark -->
+          <div class="absolute top-4 right-6 text-6xl text-primary-200 font-serif leading-none select-none" aria-hidden="true">
+            "
+          </div>
+          
+          <blockquote class="relative z-10">
+            <p class="text-gray-700 italic mb-6 leading-relaxed">
+              "{testimonial.quote}"
+            </p>
+            
+            <footer class="border-t border-gray-200 pt-4">
+              <cite class="not-italic">
+                <span class="font-semibold text-charcoal block">
+                  {testimonial.author}
+                </span>
+                <span class="text-sm text-gray-500">
+                  {testimonial.relationship} of {testimonial.childAge}
+                </span>
+              </cite>
+            </footer>
+          </blockquote>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

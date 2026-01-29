@@ -1,0 +1,43 @@
+---
+import Card from '../ui/Card.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+
+<section id="about" class="section-padding bg-white">
+  <div class="container-custom">
+    <SectionHeading 
+      title="A Unique Advantage: The Peer Socialization Model"
+      subtitle="Your child gains the best of both worlds — social development with private care safety"
+    />
+    
+    <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+      <Card class="border-l-4 border-primary-500">
+        <div class="text-4xl mb-4" aria-hidden="true">👶</div>
+        <h3 class="text-xl font-semibold mb-3 font-sans text-charcoal">Social Development</h3>
+        <p class="text-gray-600 leading-relaxed">
+          I provide care alongside my own 9-month-old daughter. Your child gains a consistent 
+          playmate to learn social cues, parallel play, and sharing — mirroring the benefits 
+          of a daycare without the chaos.
+        </p>
+      </Card>
+      
+      <Card class="border-l-4 border-accent-500">
+        <div class="text-4xl mb-4" aria-hidden="true">🏠</div>
+        <h3 class="text-xl font-semibold mb-3 font-sans text-charcoal">Health & Safety</h3>
+        <p class="text-gray-600 leading-relaxed">
+          Unlike a daycare center, your child is exposed to a controlled, private home 
+          environment with strict hygiene standards. A "micro-Montessori" setting with 
+          individualized attention.
+        </p>
+      </Card>
+    </div>
+    
+    <div class="mt-12 text-center max-w-3xl mx-auto">
+      <p class="text-lg text-gray-600 italic leading-relaxed">
+        "My daughter is a happy, well-adjusted baby with regular naps and a predictable schedule. 
+        She loves playing with other children, offering your child a constant companion for 
+        social development throughout the day."
+      </p>
+    </div>
+  </div>
+</section>
