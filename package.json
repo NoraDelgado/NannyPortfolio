@@ -1,7 +1,10 @@
 {
-  "name": "second-star",
+  "name": "nora-nanny-portfolio",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
